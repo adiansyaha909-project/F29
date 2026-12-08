@@ -1,0 +1,4 @@
+const tabs=['Overview','Analytics','Transactions','Wallets','More'];
+const icons=['M4 11 12 4 20 11V20H4Z','M4 19V12M12 19V5M20 19V9','M4 7H20M4 12H20M4 17H15','M3 6H21V19H3ZM16 12H21','M5 12H5.1M12 12H12.1M19 12H19.1'];
+export function Navigation({active,onChange,bottom=false}:{active:string;onChange:(s:string)=>void;bottom?:boolean}){
+return <nav aria-label={bottom?'Quick navigation':'Main navigation'} className={bottom?'bottom-nav':'top-nav'}>{(bottom?tabs:['Overview','Transactions','Wallets','Analytics']).map(t=><button key={t} className={active===t?'active':''} aria-current={active===t?'page':undefined} onClick={()=>onChange(t)}>{bottom&&<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={icons[tabs.indexOf(t)]} strokeLinecap="round" strokeLinejoin="round"/></svg>}{t}</button>)}</nav>}
